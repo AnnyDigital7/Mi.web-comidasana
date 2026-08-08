@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Semana Saludable</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e3ece3',
+                            200: '#c7d9c7',
+                            500: '#739072',
+                            600: '#587157',
+                            700: '#425442',
+                            800: '#344234',
+                        },
+                        warm: {
+                            50: '#fcfbfa',
+                            100: '#f5f2ed',
+                            200: '#e8e2d8',
+                            800: '#5c5346'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-warm-50 text-warm-800 font-sans antialiased h-full flex flex-col justify-between selection:bg-sage-200">
+
+    <!-- Header / Navbar -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-sage-100 sticky top-0 z-50 px-4 py-3 shadow-sm">
+        <div class="max-w-md mx-auto flex justify-between items-center">
+            <button onclick="switchTab('inicio')" class="flex items-center gap-2 text-left focus:outline-none">
+                <div class="w-9 h-9 rounded-full bg-sage-100 flex items-center justify-center text-sage-700">
+                    <i data-lucide="sprout" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base text-sage-800 leading-tight">Mi Semana Saludable</h1>
+                    <p class="text-xs text-stone-500">Por Anny</p>
+                </div>
+            </button>
+            <div class="flex items-center gap-1">
+                <button onclick="switchTab('habitos')" class="p-2 rounded-full hover:bg-sage-50 text-sage-700 relative" title="Hábitos">
+                    <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                    <span id="habit-badge" class="absolute top-1 right-1 w-2 h-2 bg-emerald-500 rounded-full hidden"></span>
+                </button>
+                <button onclick="switchTab('compras')" class="p-2 rounded-full hover:bg-sage-50 text-sage-700 relative" title="Lista de Compras">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-md w-full mx-auto p-4 pb-24 overflow-y-auto">
+
+        <!-- INICIO SECTION -->
+        <section id="tab-inicio" class="space-y-6">
+            <!-- Hero Card -->
+            <div class="bg-gradient-to-br from-sage-500 to-sage-700 text-white rounded-3xl p-6 shadow-md relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 opacity-10">
+                    <i data-lucide="leaf" class="w-48 h-48"></i>
+                </div>
+                <div class="relative z-10 space-y-3">
+                    <span class="bg-white/20 text-xs px-3 py-1 rounded-full font-medium tracking-wide">Bienestar diario</span>
+                    <h2 class="text-2xl font-bold">Organiza tus comidas, compra solo lo necesario y aprovecha mejor tus alimentos.</h2>
+                    <p class="text-sage-100 text-sm">Una guía práctica y sencilla para cuidar tus hábitos de forma sostenible.</p>
+                </div>
+            </div>
+
+            <!-- Quick Navigation Buttons -->
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="switchTab('menu')" class="flex flex-col items-start p-4 bg-white rounded-2xl border border-sage-100 hover:border-sage-200 shadow-sm transition-all hover:shadow text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center mb-3 group-hover:bg-sage-100 transition-colors">
+                        <i data-lucide="calendar" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-semibold text-sm text-sage-800">Mi menú semanal</span>
+                    <span class="text-xs text-stone-500">Lunes a domingo</span>
+                </button>
+
+                <button onclick="switchTab('compras')" class="flex flex-col items-start p-4 bg-white rounded-2xl border border-sage-100 hover:border-sage-200 shadow-sm transition-all hover:shadow text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center mb-3 group-hover:bg-sage-100 transition-colors">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-semibold text-sm text-sage-800">Lista de compras</span>
+                    <span class="text-xs text-stone-500" id="home-shopping-counter">Calculada para hoy</span>
+                </button>
+
+                <button onclick="switchTab('recetas')" class="flex flex-col items-start p-4 bg-white rounded-2xl border border-sage-100 hover:border-sage-200 shadow-sm transition-all hover:shadow text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center mb-3 group-hover:bg-sage-100 transition-colors">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-semibold text-sm text-sage-800">Recetas</span>
+                    <span class="text-xs text-stone-500">Paso a paso (2 porc.)</span>
+                </button>
+
+                <button onclick="switchTab('aprovecha')" class="flex flex-col items-start p-4 bg-white rounded-2xl border border-sage-100 hover:border-sage-200 shadow-sm transition-all hover:shadow text-left group">
+                    <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center mb-3 group-hover:bg-sage-100 transition-colors">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-semibold text-sm text-sage-800">Aprovecha</span>
+                    <span class="text-xs text-stone-500">Qué cocinar con lo que hay</span>
+                </button>
+            </div>
+
+            <!-- Hidratación & Hábitos Widget -->
+            <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 flex items-center gap-4">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-blue-500 shadow-sm shrink-0">
+                    <i data-lucide="droplet" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-sm text-sage-800">💧 Hábitos saludables</h3>
+                    <p class="text-xs text-stone-600 mt-0.5">“Recuerda mantenerte hidratado durante el día.”</p>
+                </div>
+            </div>
+
+            <!-- Aprovechamiento Semanal Resumen Card -->
+            <div class="bg-white rounded-2xl p-5 border border-sage-100 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold text-sm text-sage-800 flex items-center gap-2">
+                        <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i> Filosofía de aprovechamiento
+                    </h3>
+                    <button onclick="switchTab('aprovechamiento_info')" class="text-xs text-sage-600 font-medium hover:underline">Ver más</button>
+                </div>
+                <p class="text-xs text-stone-600">Comprar mejor → cocinar mejor → aprovechar mejor → desperdiciar menos.</p>
+            </div>
+        </section>
+
+        <!-- 1. MI MENÚ SEMANAL SECTION -->
+        <section id="tab-menu" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">📅 Mi Menú Semanal</h2>
+                    <p class="text-xs text-stone-500">Ingredientes optimizados para evitar desperdicios</p>
+                </div>
+                <button onclick="switchTab('inicio')" class="text-xs text-sage-700 bg-sage-100 px-3 py-1.5 rounded-lg font-medium">Volver</button>
+            </div>
+
+            <!-- Day Selector Tabs -->
+            <div id="day-selector" class="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+                <!-- Generado por JS -->
+            </div>
+
+            <!-- Selected Day Card -->
+            <div id="menu-day-content" class="space-y-3">
+                <!-- Generado por JS -->
+            </div>
+        </section>
+
+        <!-- 2. LISTA DE COMPRAS SECTION -->
+        <section id="tab-compras" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">🛒 Mi Lista de Compras</h2>
+                    <p class="text-xs text-stone-500" id="shopping-counter-text">Comprado: 0 de 0 productos</p>
+                </div>
+                <button onclick="resetShoppingList()" class="text-xs text-stone-500 hover:text-stone-700 underline">Reiniciar</button>
+            </div>
+
+            <div id="shopping-categories" class="space-y-4">
+                <!-- Generado dinámicamente -->
+            </div>
+        </section>
+
+        <!-- 3. RECETAS SECTION -->
+        <section id="tab-recetas" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">🍽️ Biblioteca de Recetas</h2>
+                    <p class="text-xs text-stone-500">Calculado para 2 porciones</p>
+                </div>
+                <button onclick="switchTab('inicio')" class="text-xs text-sage-700 bg-sage-100 px-3 py-1.5 rounded-lg font-medium">Volver</button>
+            </div>
+
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-3.5"></i>
+                <input type="text" id="recipe-search" placeholder="Buscar receta o ingrediente..." oninput="filterRecipes()" class="w-full pl-9 pr-4 py-2.5 bg-white rounded-xl border border-stone-200 text-sm focus:outline-none focus:border-sage-500">
+            </div>
+
+            <div id="recipe-list" class="space-y-3">
+                <!-- Generado por JS -->
+            </div>
+        </section>
+
+        <!-- 4. APROVECHA TUS ALIMENTOS SECTION -->
+        <section id="tab-aprovecha" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">♻️ ¿Qué puedo cocinar?</h2>
+                    <p class="text-xs text-stone-500">Selecciona lo que tienes en casa</p>
+                </div>
+                <button onclick="switchTab('inicio')" class="text-xs text-sage-700 bg-sage-100 px-3 py-1.5 rounded-lg font-medium">Volver</button>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-sage-100 shadow-sm space-y-3">
+                <p class="text-xs font-semibold text-stone-700">Elige tus ingredientes disponibles:</p>
+                <div id="ingredient-checkboxes" class="grid grid-cols-2 gap-2">
+                    <!-- Generado por JS -->
+                </div>
+                <button onclick="calculateMatchingRecipes()" class="w-full mt-3 bg-sage-600 hover:bg-sage-700 text-white font-medium py-2.5 rounded-xl text-sm transition-colors shadow-sm">
+                    Ver qué puedo preparar
+                </button>
+            </div>
+
+            <div id="matching-results" class="space-y-3 hidden">
+                <h3 class="font-semibold text-sm text-sage-800">Recetas sugeridas para ti:</h3>
+                <div id="matching-list" class="space-y-2"></div>
+            </div>
+        </section>
+
+        <!-- 5. HÁBITOS SALUDABLES SECTION -->
+        <section id="tab-habitos" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">💧 Mi reto de hoy</h2>
+                    <p class="text-xs text-stone-500" id="habit-counter-text">Hábitos completados: 0/5</p>
+                </div>
+                <button onclick="switchTab('inicio')" class="text-xs text-sage-700 bg-sage-100 px-3 py-1.5 rounded-lg font-medium">Volver</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 border border-sage-100 shadow-sm space-y-3">
+                <div id="habits-container" class="space-y-2">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+
+            <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-center">
+                <i data-lucide="droplets" class="w-6 h-6 text-blue-500 mx-auto mb-1"></i>
+                <p class="text-xs text-blue-900 font-medium">“Mantente hidratado durante el día.”</p>
+            </div>
+        </section>
+
+        <!-- 6. APROVECHAMIENTO SEMANAL INFO SECTION -->
+        <section id="tab-aprovechamiento_info" class="space-y-4 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-sage-800">🌱 Aprovechamiento Semanal</h2>
+                    <p class="text-xs text-stone-500">Estrategia inteligente en la cocina</p>
+                </div>
+                <button onclick="switchTab('inicio')" class="text-xs text-sage-700 bg-sage-100 px-3 py-1.5 rounded-lg font-medium">Volver</button>
+            </div>
+
+            <div class="space-y-3" id="utilization-guide-container">
+                <!-- Generado por JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Recipe Details Modal -->
+    <div id="recipe-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-xl animate-in fade-in slide-in-from-bottom duration-200">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span id="modal-category" class="text-xs font-semibold text-sage-600 uppercase tracking-wider"></span>
+                    <h3 id="modal-title" class="text-xl font-bold text-sage-800"></h3>
+                </div>
+                <button onclick="closeRecipeModal()" class="p-2 rounded-full hover:bg-stone-100 text-stone-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex gap-4 text-xs text-stone-600 bg-sage-50 p-3 rounded-xl">
+                <div class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-sage-600"></i> <span id="modal-time"></span></div>
+                <div class="flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4 text-sage-600"></i> <span id="modal-portions"></span></div>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-sm text-sage-800 mb-2">Ingredientes:</h4>
+                <ul id="modal-ingredients" class="space-y-1.5 text-sm text-stone-700 list-disc list-inside bg-stone-50 p-3 rounded-xl"></ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-sm text-sage-800 mb-2">Preparación paso a paso:</h4>
+                <ol id="modal-steps" class="space-y-2 text-sm text-stone-700 list-decimal list-inside bg-stone-50 p-3 rounded-xl"></ol>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-100 rounded-xl p-3 flex gap-3 items-start">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                <div>
+                    <h5 class="text-xs font-semibold text-amber-900 uppercase">Tip de aprovechamiento</h5>
+                    <p id="modal-tip" class="text-xs text-amber-800 mt-0.5"></p>
+                </div>
+            </div>
+
+            <button onclick="closeRecipeModal()" class="w-full bg-sage-600 text-white font-medium py-3 rounded-xl text-sm shadow-sm hover:bg-sage-700 transition-colors">
+                Cerrar receta
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer / Aviso Importante & Marca -->
+    <footer class="bg-white border-t border-sage-100 py-6 px-4 text-center space-y-4">
+        <div class="max-w-md mx-auto space-y-2 text-left bg-stone-50 p-4 rounded-xl border border-stone-200">
+            <p class="text-[11px] font-semibold text-stone-700 uppercase tracking-wide">Aviso importante:</p>
+            <p class="text-[11px] text-stone-600 leading-relaxed">
+                “Esta aplicación ofrece ideas generales de alimentación y organización de comidas. No sustituye la evaluación, diagnóstico ni las recomendaciones de un profesional de la salud. Si tienes diabetes u otra condición de salud, adapta tu alimentación según las indicaciones de tu equipo médico.”
+            </p>
+        </div>
+        <div class="space-y-1">
+            <p class="text-xs font-semibold text-sage-800">Creado por Anny</p>
+            <p class="text-xs italic text-stone-500">“Pequeños cambios, mejores hábitos.”</p>
+        </div>
+    </footer>
+
+    <!-- Bottom Navigation Bar for Mobile -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-sage-100 py-2 px-6 flex justify-around items-center z-40 max-w-md mx-auto sm:rounded-t-2xl shadow-lg">
+        <button onclick="switchTab('inicio')" id="nav-btn-inicio" class="flex flex-col items-center gap-1 text-sage-700 transition-colors">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Inicio</span>
+        </button>
+        <button onclick="switchTab('menu')" id="nav-btn-menu" class="flex flex-col items-center gap-1 text-stone-400 hover:text-sage-700 transition-colors">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Menú</span>
+        </button>
+        <button onclick="switchTab('compras')" id="nav-btn-compras" class="flex flex-col items-center gap-1 text-stone-400 hover:text-sage-700 transition-colors">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Compras</span>
+        </button>
+        <button onclick="switchTab('recetas')" id="nav-btn-recetas" class="flex flex-col items-center gap-1 text-stone-400 hover:text-sage-700 transition-colors">
+            <i data-lucide="utensils" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Recetas</span>
+        </button>
+        <button onclick="switchTab('aprovecha')" id="nav-btn-aprovecha" class="flex flex-col items-center gap-1 text-stone-400 hover:text-sage-700 transition-colors">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Aprovecha</span>
+        </button>
+    </nav>
+
+    <!-- App Logic Script -->
+    <script>
+        // Data Store
+        const weeklyMenu = [
+            {
+                day: "Lunes",
+                breakfast: "Pancake de avena y canela + huevo",
+                lunch: "Pollo salteado con vegetales + ensalada",
+                dinner: "Tortilla de espinaca y tomate"
+            },
+            {
+                day: "Martes",
+                breakfast: "Yogur natural con frutos rojos, chía y almendras",
+                lunch: "Pescado al horno + vegetales",
+                dinner: "Ensalada de pollo y aguacate"
+            },
+            {
+                day: "Miércoles",
+                breakfast: "Pancake de avena y canela + huevo",
+                lunch: "Bowl de pollo, arroz integral y brócoli",
+                dinner: "Tortilla de espinaca con queso fresco"
+            },
+            {
+                day: "Jueves",
+                breakfast: "Yogur natural con frutos rojos y chía",
+                lunch: "Pollo salteado con brócoli y zanahoria",
+                dinner: "Ensalada verde con tomate y aguacate"
+            },
+            {
+                day: "Viernes",
+                breakfast: "Tostada integral con aguacate y huevo",
+                lunch: "Pescado al horno con ensalada fresca",
+                dinner: "Tortilla de tomate y espinaca"
+            },
+            {
+                day: "Sábado",
+                breakfast: "Pancake de avena y canela",
+                lunch: "Salteado especial de pollo y vegetales mixtos",
+                dinner: "Ensalada de pollo desmenuzado"
+            },
+            {
+                day: "Domingo",
+                breakfast: "Yogur natural con frutos rojos y almendras",
+                lunch: "Pescado al horno con brócoli al vapor",
+                dinner: "Tortilla ligera de vegetales"
+            }
+        ];
+
+        const shoppingCategories = [
+            {
+                category: "🥬 Verduras y hortalizas",
+                items: [
+                    { name: "Espinaca", amount: "300 g" },
+                    { name: "Brócoli", amount: "2 unidades" },
+                    { name: "Tomate", amount: "6 unidades" },
+                    { name: "Pepino", amount: "3 unidades" },
+                    { name: "Zanahoria", amount: "4 unidades" }
+                ]
+            },
+            {
+                category: "🍎 Frutas",
+                items: [
+                    { name: "Frutos rojos", amount: "250 g" },
+                    { name: "Aguacate", amount: "3 unidades" }
+                ]
+            },
+            {
+                category: "🍗 Proteínas",
+                items: [
+                    { name: "Pechuga de pollo", amount: "1 kg" },
+                    { name: "Pescado fresco", amount: "500 g" }
+                ]
+            },
+            {
+                category: "🥚 Huevos y lácteos",
+                items: [
+                    { name: "Huevos", amount: "12 unidades" },
+                    { name: "Yogur natural", amount: "2 unidades (500g)" },
+                    { name: "Queso fresco", amount: "200 g" }
+                ]
+            },
+            {
+                category: "🌾 Cereales y semillas",
+                items: [
+                    { name: "Avena", amount: "500 g" },
+                    { name: "Pan integral", amount: "1 paquete" },
+                    { name: "Chía", amount: "100 g" },
+                    { name: "Almendras", amount: "100 g" },
+                    { name: "Arroz integral", amount: "500 g" }
+                ]
+            },
+            {
+                category: "🥑 Grasas saludables",
+                items: [
+                    { name: "Aceite de oliva", amount: "1 botella pequeña" }
+                ]
+            },
+            {
+                category: "🧂 Otros",
+                items: [
+                    { name: "Canela en polvo", amount: "1 unidad" },
+                    { name: "Sal y pimienta", amount: "Al gusto" }
+                ]
+            }
+        ];
+
+        const recipes = [
+            {
+                id: "pancake-avena",
+                name: "Pancake de avena y canela",
+                category: "Desayunos",
+                time: "15 min",
+                portions: "2 personas",
+                ingredients: [
+                    "1/2 taza de avena",
+                    "1 huevo",
+                    "1/2 taza de leche o bebida sin azúcar",
+                    "Canela al gusto",
+                    "1/2 cucharadita de polvo de hornear"
+                ],
+                steps: [
+                    "Mezclar todos los ingredientes en un tazón hasta obtener una mezcla homogénea.",
+                    "Calentar una sartén antiadherente a fuego medio.",
+                    "Verter pequeñas porciones de la mezcla y cocinar hasta que salgan burbujas, luego voltear.",
+                    "Cocinar por 1-2 minutos más y servir caliente."
+                ],
+                tip: "Puedes preparar una porción adicional y conservarla correctamente en refrigeración para otra comida rápida."
+            },
+            {
+                id: "pollo-salteado",
+                name: "Pollo salteado con vegetales",
+                category: "Almuerzos / Cenas",
+                time: "20 min",
+                portions: "2 personas",
+                ingredients: [
+                    "2 pechugas de pollo en cubos",
+                    "1 taza de espinaca",
+                    "1 brócoli pequeño en arbolitos",
+                    "1 tomate picado",
+                    "1 cucharadita de aceite de oliva"
+                ],
+                steps: [
+                    "Cortar el pollo en cubos pequeños y cocinar en una sartén con un toque de aceite de oliva.",
+                    "Agregar el brócoli y cocinar tapado por unos minutos hasta que esté tierno.",
+                    "Incorporar el tomate y la espinaca, salteando hasta integrar sabores.",
+                    "Servir caliente."
+                ],
+                tip: "Aprovecha los vegetales que tengas disponibles en el refrigerador; esta receta es muy flexible."
+            },
+            {
+                id: "tortilla-espinaca",
+                name: "Tortilla de espinaca y tomate",
+                category: "Cenas ligeras",
+                time: "10 min",
+                portions: "2 personas",
+                ingredients: [
+                    "3 huevos",
+                    "1 taza de espinaca fresca picada",
+                    "1 tomate pequeño picado",
+                    "Pizca de sal y pimienta"
+                ],
+                steps: [
+                    "Batir los huevos en un recipiente con sal y pimienta al gusto.",
+                    "Agregar la espinaca picada y el tomate directamente a la mezcla.",
+                    "Verter en una sartén caliente ligeramente engrasada.",
+                    "Cocinar por ambos lados hasta dorar."
+                ],
+                tip: "Ideal para cenas rápidas donde aprovechas huevos y vegetales sobrantes."
+            },
+            {
+                id: "pescado-horno",
+                name: "Pescado al horno con vegetales",
+                category: "Almuerzos",
+                time: "25 min",
+                portions: "2 personas",
+                ingredients: [
+                    "2 filetes de pescado fresco",
+                    "1 brócoli en arbolitos",
+                    "1 tomate en rodajas",
+                    "Aceite de oliva, sal y hierbas"
+                ],
+                steps: [
+                    "Precalentar el horno a 180°C.",
+                    "Colocar el pescado en una bandeja apta para horno junto con los vegetales alrededor.",
+                    "Agregar un hilo de aceite de oliva y hierbas al gusto.",
+                    "Hornear durante 15 a 20 minutos hasta que el pescado esté listo."
+                ],
+                tip: "Puedes acompañar con ensalada fresca para completar el plato."
+            },
+            {
+                id: "ensalada-pollo-aguacate",
+                name: "Ensalada de pollo y aguacate",
+                category: "Almuerzos / Cenas",
+                time: "15 min",
+                portions: "2 personas",
+                ingredients: [
+                    "1 pechuga de pollo cocida y desmenuzada",
+                    "1 aguacate en cubos",
+                    "2 tazas de espinaca o vegetales verdes",
+                    "1 tomate picado",
+                    "Aceite de oliva y limón"
+                ],
+                steps: [
+                    "En un tazón grande, colocar la base de espinacas frescas.",
+                    "Añadir el pollo desmenuzado, el aguacate y el tomate picado.",
+                    "Aderezar con unas gotas de limón, aceite de oliva y sal al gusto.",
+                    "Mezclar suavemente y servir."
+                ],
+                tip: "Excelente forma de reutilizar pollo cocinado previamente."
+            },
+            {
+                id: "yogur-frutos-rojos",
+                name: "Yogur natural con frutos rojos y chía",
+                category: "Desayunos",
+                time: "5 min",
+                portions: "2 personas",
+                ingredients: [
+                    "2 tazas de yogur natural",
+                    "1 taza de frutos rojos",
+                    "2 cucharadas de semillas de chía",
+                    "2 cucharadas de almendras picadas"
+                ],
+                steps: [
+                    "Servir el yogur natural en dos tazones o vasos.",
+                    "Colocar los frutos rojos encima.",
+                    "Espolvorear las semillas de chía y las almendras picadas.",
+                    "Disfrutar inmediatamente."
+                ],
+                tip: "Puedes dejar remojando la chía unos minutos antes si prefieres una textura más suave."
+            }
+        ];
+
+        const utilizationGuide = [
+            {
+                ingredient: "🍗 Pollo",
+                uses: [
+                    "Pollo salteado con vegetales",
+                    "Ensalada de pollo y aguacate",
+                    "Bowl de pollo con arroz integral",
+                    "Pollo desmenuzado para cenas ligeras"
+                ]
+            },
+            {
+                ingredient: "🥦 Brócoli",
+                uses: [
+                    "Acompañamiento en pescado al horno",
+                    "Salteado con pollo y zanahoria",
+                    "Tortilla de vegetales mixtos",
+                    "Brócoli al vapor"
+                ]
+            },
+            {
+                ingredient: "🥬 Espinaca",
+                uses: [
+                    "Tortilla de espinaca y tomate",
+                    "Base para ensaladas frescas",
+                    "Smoothie verde matutino",
+                    "Salteado integrado con proteínas"
+                ]
+            }
+        ];
+
+        // State Management with LocalStorage
+        let shoppingState = JSON.parse(localStorage.getItem('ms_shopping')) || {};
+        let habitsState = JSON.parse(localStorage.getItem('ms_habits')) || {
+            water: false,
+            veggies: false,
+            organized: false,
+            mindful: false,
+            movement: false
+        };
+        let currentDayIndex = 0;
+
+        // Initialize Lucide Icons
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            renderDaySelector();
+            renderMenuDay(0);
+            renderShoppingList();
+            renderRecipes(recipes);
+            renderCheckboxes();
+            renderHabits();
+            renderUtilizationGuide();
+            updateShoppingCounter();
+            updateHabitCounter();
+        });
+
+        // Tab Navigation Switcher
+        function switchTab(tabId) {
+            const tabs = ['inicio', 'menu', 'compras', 'recetas', 'aprovecha', 'habitos', 'aprovechamiento_info'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                if (el) el.classList.add('hidden');
+                const navBtn = document.getElementById(`nav-btn-${t}`);
+                if (navBtn) {
+                    navBtn.classList.remove('text-sage-700');
+                    navBtn.classList.add('text-stone-400');
+                }
+            });
+
+            const activeEl = document.getElementById(`tab-${tabId}`);
+            if (activeEl) activeEl.classList.remove('hidden');
+
+            const activeNavBtn = document.getElementById(`nav-btn-${tabId}`);
+            if (activeNavBtn) {
+                activeNavBtn.classList.remove('text-stone-400');
+                activeNavBtn.classList.add('text-sage-700');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // Render Menu Day Selector & Content
+        function renderDaySelector() {
+            const container = document.getElementById('day-selector');
+            container.innerHTML = weeklyMenu.map((m, idx) => `
+                <button onclick="renderMenuDay(${idx})" class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${idx === currentDayIndex ? 'bg-sage-600 text-white shadow-sm' : 'bg-white border border-stone-200 text-stone-700 hover:bg-sage-50'}">
+                    ${m.day}
+                </button>
+            `).join('');
+        }
+
+        function renderMenuDay(idx) {
+            currentDayIndex = idx;
+            renderDaySelector();
+            const dayData = weeklyMenu[idx];
+            const container = document.getElementById('menu-day-content');
+            container.innerHTML = `
+                <div class="bg-white rounded-2xl p-5 border border-sage-100 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold text-sage-800 border-b border-sage-100 pb-2">${dayData.day}</h3>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-sage-50/50 p-3 rounded-xl border border-sage-100/50">
+                            <span class="text-xs font-semibold text-sage-700 uppercase tracking-wide flex items-center gap-1 mb-1">
+                                <i data-lucide="sunrise" class="w-3.5 h-3.5"></i> Desayuno
+                            </span>
+                            <p class="text-sm text-stone-800 font-medium">${dayData.breakfast}</p>
+                        </div>
+
+                        <div class="bg-sage-50/50 p-3 rounded-xl border border-sage-100/50">
+                            <span class="text-xs font-semibold text-sage-700 uppercase tracking-wide flex items-center gap-1 mb-1">
+                                <i data-lucide="sun" class="w-3.5 h-3.5"></i> Almuerzo
+                            </span>
+                            <p class="text-sm text-stone-800 font-medium">${dayData.lunch}</p>
+                        </div>
+
+                        <div class="bg-sage-50/50 p-3 rounded-xl border border-sage-100/50">
+                            <span class="text-xs font-semibold text-sage-700 uppercase tracking-wide flex items-center gap-1 mb-1">
+                                <i data-lucide="moon" class="w-3.5 h-3.5"></i> Cena
+                            </span>
+                            <p class="text-sm text-stone-800 font-medium">${dayData.dinner}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Render Shopping List
+        function renderShoppingList() {
+            const container = document.getElementById('shopping-categories');
+            let totalItems = 0;
+            let checkedItems = 0;
+
+            shoppingCategories.forEach(cat => {
+                cat.items.forEach(item => {
+                    totalItems++;
+                    if (shoppingState[item.name]) checkedItems++;
+                });
+            });
+
+            container.innerHTML = shoppingCategories.map((cat, cIdx) => `
+                <div class="bg-white rounded-2xl p-4 border border-sage-100 shadow-sm space-y-2">
+                    <h3 class="font-semibold text-sm text-sage-800">${cat.category}</h3>
+                    <div class="space-y-1.5 divide-y divide-stone-100">
+                        ${cat.items.map(item => {
+                            const isChecked = shoppingState[item.name] || false;
+                            return `
+                                <label class="flex items-center justify-between pt-2 first:pt-0 cursor-pointer group">
+                                    <div class="flex items-center gap-3">
+                                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleShoppingItem('${item.name}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-stone-300">
+                                        <span class="text-sm ${isChecked ? 'line-through text-stone-400' : 'text-stone-700'}">${item.name}</span>
+                                    </div>
+                                    <span class="text-xs text-stone-500 bg-stone-50 px-2 py-0.5 rounded-md">${item.amount}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('shopping-counter-text').innerText = `Comprado: ${checkedItems} de ${totalItems} productos`;
+            document.getElementById('home-shopping-counter').innerText = `${checkedItems}/${totalItems} comprados`;
+            lucide.createIcons();
+        }
+
+        function toggleShoppingItem(itemName) {
+            shoppingState[itemName] = !shoppingState[itemName];
+            localStorage.setItem('ms_shopping', JSON.stringify(shoppingState));
+            renderShoppingList();
+        }
+
+        function resetShoppingList() {
+            shoppingState = {};
+            localStorage.setItem('ms_shopping', JSON.stringify(shoppingState));
+            renderShoppingList();
+        }
+
+        // Render Recipes
+        function renderRecipes(list) {
+            const container = document.getElementById('recipe-list');
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-stone-500 py-6">No se encontraron recetas.</p>`;
+                return;
+            }
+            container.innerHTML = list.map(r => `
+                <div onclick="openRecipeModal('${r.id}')" class="bg-white rounded-2xl p-4 border border-sage-100 shadow-sm hover:border-sage-300 transition-all cursor-pointer flex justify-between items-center group">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-semibold text-sage-600 uppercase tracking-wider">${r.category}</span>
+                        <h3 class="font-semibold text-sm text-sage-800 group-hover:text-sage-600 transition-colors">${r.name}</h3>
+                        <div class="flex items-center gap-3 text-xs text-stone-500">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ${r.time}</span>
+                            <span class="flex items-center gap-1"><i data-lucide="users" class="w-3.5 h-3.5"></i> ${r.portions}</span>
+                        </div>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-sage-50 text-sage-700 flex items-center justify-center group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function filterRecipes() {
+            const query = document.getElementById('recipe-search').value.toLowerCase();
+            const filtered = recipes.filter(r => r.name.toLowerCase().includes(query) || r.ingredients.some(i => i.toLowerCase().includes(query)));
+            renderRecipes(filtered);
+        }
+
+        function openRecipeModal(id) {
+            const r = recipes.find(x => x.id === id);
+            if (!r) return;
+
+            document.getElementById('modal-category').innerText = r.category;
+            document.getElementById('modal-title').innerText = r.name;
+            document.getElementById('modal-time').innerText = r.time;
+            document.getElementById('modal-portions').innerText = r.portions;
+            document.getElementById('modal-ingredients').innerHTML = r.ingredients.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('modal-steps').innerHTML = r.steps.map(s => `<li>${s}</li>`).join('');
+            document.getElementById('modal-tip').innerText = r.tip;
+
+            document.getElementById('recipe-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeRecipeModal() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+        }
+
+        // Aprovecha tus alimentos (Interactive Ingredient Matcher)
+        const availableIngredientsForCheck = [
+            "Pollo", "Huevo", "Espinaca", "Tomate", "Brócoli", "Avena", "Yogur natural", "Aguacate", "Pescado"
+        ];
+
+        function renderCheckboxes() {
+            const container = document.getElementById('ingredient-checkboxes');
+            container.innerHTML = availableIngredientsForCheck.map(ing => `
+                <label class="flex items-center gap-2 p-2 rounded-xl bg-stone-50 border border-stone-200 text-xs font-medium text-stone-700 cursor-pointer hover:bg-sage-50 transition-colors">
+                    <input type="checkbox" value="${ing}" class="match-ing-checkbox w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-stone-300">
+                    <span>${ing}</span>
+                </label>
+            `).join('');
+        }
+
+        function calculateMatchingRecipes() {
+            const checkboxes = document.querySelectorAll('.match-ing-checkbox:checked');
+            const selected = Array.from(checkboxes).map(cb => cb.value.toLowerCase());
+
+            const resultsContainer = document.getElementById('matching-list');
+            const resultsWrapper = document.getElementById('matching-results');
+
+            if (selected.length === 0) {
+                resultsWrapper.classList.remove('hidden');
+                resultsContainer.innerHTML = `<p class="text-xs text-stone-500">Por favor selecciona al menos un ingrediente.</p>`;
+                return;
+            }
+
+            // Matching logic
+            const matchedRecipes = recipes.filter(r => {
+                const ingText = r.ingredients.join(' ').toLowerCase();
+                return selected.some(s => ingText.includes(s));
+            });
+
+            resultsWrapper.classList.remove('hidden');
+            if (matchedRecipes.length === 0) {
+                resultsContainer.innerHTML = `<p class="text-xs text-stone-500">No hay recetas exactas con esta combinación, ¡pero puedes probar combinándolas libremente!</p>`;
+            } else {
+                resultsContainer.innerHTML = matchedRecipes.map(r => `
+                    <div onclick="openRecipeModal('${r.id}')" class="p-3 bg-stone-50 rounded-xl border border-stone-200 cursor-pointer hover:bg-sage-50 transition-colors flex justify-between items-center">
+                        <span class="text-xs font-semibold text-stone-800">${r.name}</span>
+                        <span class="text-[10px] bg-sage-100 text-sage-700 px-2 py-1 rounded-md font-medium">Ver receta</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Hábitos saludables
+        const habitsList = [
+            { id: 'water', label: 'Tomé agua durante el día' },
+            { id: 'veggies', label: 'Incluí vegetales en mis comidas' },
+            { id: 'organized', label: 'Organicé mis comidas' },
+            { id: 'mindful', label: 'Comí con atención y sin prisas' },
+            { id: 'movement', label: 'Realicé movimiento físico según mis posibilidades' }
+        ];
+
+        function renderHabits() {
+            const container = document.getElementById('habits-container');
+            container.innerHTML = habitsList.map(h => {
+                const checked = habitsState[h.id] || false;
+                return `
+                    <label class="flex items-center gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer hover:bg-sage-50 transition-colors">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleHabit('${h.id}')" class="w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-stone-300">
+                        <span class="text-xs font-medium ${checked ? 'line-through text-stone-400' : 'text-stone-700'}">${h.label}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleHabit(id) {
+            habitsState[id] = !habitsState[id];
+            localStorage.setItem('ms_habits', JSON.stringify(habitsState));
+            renderHabits();
+            updateHabitCounter();
+        }
+
+        function updateHabitCounter() {
+            const completed = Object.values(habitsState).filter(Boolean).length;
+            document.getElementById('habit-counter-text').innerText = `Hábitos completados: ${completed}/5`;
+            const badge = document.getElementById('habit-badge');
+            if (completed > 0) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Aprovechamiento Semanal Info Guide
+        function renderUtilizationGuide() {
+            const container = document.getElementById('utilization-guide-container');
+            container.innerHTML = utilizationGuide.map(u => `
+                <div class="bg-white rounded-2xl p-4 border border-sage-100 shadow-sm space-y-2">
+                    <h3 class="font-semibold text-sm text-sage-800">${u.ingredient}</h3>
+                    <ul class="space-y-1 text-xs text-stone-600 list-disc list-inside bg-stone-50 p-3 rounded-xl">
+                        ${u.uses.map(use => `<li>${use}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
+
